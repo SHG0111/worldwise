@@ -1,0 +1,112 @@
+{
+  "cities": [
+    {
+      "cityName": "Lisbon",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2027-10-31T15:59:59.138Z",
+      "notes": "My favorite city so far!",
+      "position": {
+        "lat": 38.727881642324164,
+        "lng": -9.140900099907554
+      },
+      "id": "73930385"
+    },
+    {
+      "cityName": "Madrid",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "2027-07-15T08:22:53.976Z",
+      "notes": "",
+      "position": {
+        "lat": 40.46635901755316,
+        "lng": -3.7133789062500004
+      },
+      "id": "17806751"
+    },
+    {
+      "cityName": "Berlin",
+      "country": "Germany",
+      "emoji": "🇩🇪",
+      "date": "2027-02-12T09:24:11.863Z",
+      "notes": "Amazing 😃",
+      "position": {
+        "lat": 52.53586782505711,
+        "lng": 13.376933665713324
+      },
+      "id": "98444443197"
+    },
+    {
+      "id": "oliveira-do-hospital",
+      "cityName": "Oliveira do Hospital",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2026-01-23T21:35:30.607Z",
+      "notes": "",
+      "position": {
+        "lat": 40.32808532759491,
+        "lng": -7.960147341755846
+      }
+    },
+    {
+      "id": "coimbra",
+      "cityName": "Coimbra",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2026-01-23T21:37:35.152Z",
+      "notes": "",
+      "position": {
+        "lat": 40.27773694556674,
+        "lng": -8.377860076371567
+      }
+    },
+    {
+      "id": "chamusca",
+      "cityName": "Chamusca",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2026-01-23T21:38:08.867Z",
+      "notes": "",
+      "position": {
+        "lat": 39.29748257686208,
+        "lng": -8.509371287399755
+      }
+    },
+    {
+      "id": "covilha",
+      "cityName": "Covilha",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2026-03-05T21:55:17.000Z",
+      "notes": "",
+      "position": {
+        "lat": 40.19389625777849,
+        "lng": -7.6764669508878445
+      }
+    },
+    {
+      "id": "alexandria",
+      "cityName": "Alexandria",
+      "country": "Egypt",
+      "emoji": "🇪🇬",
+      "date": "2026-01-23T22:10:19.658Z",
+      "notes": "",
+      "position": {
+        "lat": 31.19740051496286,
+        "lng": 29.8858162198642
+      }
+    },
+    {
+      "id": "suez",
+      "cityName": "Suez",
+      "country": "Egypt",
+      "emoji": "🇪🇬",
+      "date": "2026-01-23T22:12:27.969Z",
+      "notes": "",
+      "position": {
+        "lat": 29.960964354701808,
+        "lng": 32.509870637463834
+      }
+    }
+  ]
+}
