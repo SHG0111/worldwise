@@ -6,7 +6,7 @@ import useCities from "../hooks/useCities";
 function CityItem({ city, index }) {
   const { currentCity, deleteCity } = useCities();
   const { cityName, emoji, date, id, position } = city;
-  const { cities, setCities } = useCities();
+  const { cities } = useCities();
 
   const formatDate = (date) => {
     return new Intl.DateTimeFormat("en", {
@@ -29,8 +29,7 @@ function CityItem({ city, index }) {
         className={styles.deleteBtn}
         onClick={() => {
           window.confirm("Are you sure you want to delete this city?") &&
-            setCities(cities.filter((c) => c.id !== id));
-          deleteCity(id);
+            deleteCity(id);
           window.location.reload();
         }}
       >

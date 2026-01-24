@@ -1,18 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./Login.module.css";
 import PageNav from "../components/PageNav";
 import Button from "../components/Button";
-import { Navigate } from "react-router-dom";
+import useAuth from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   // PRE-FILL FOR DEV PURPOSES
-  const [email, setEmail] = useState("jack@example.com");
-  const [password, setPassword] = useState("qwerty");
-
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (isAuthenticated === true) {
+      navigate("/app", { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
   return (
     <main className={styles.login}>
       <PageNav />
-      <form className={styles.form}>
+      <form
+        className={styles.form}
+        onSubmit={(e) => {
+          e.preventDefault();
+          login(email, password);
+        }}
+      >
         <div className={styles.row}>
           <label htmlFor="email">Email address</label>
           <input
@@ -34,14 +47,7 @@ export default function Login() {
         </div>
 
         <div>
-          <Button
-            type="login"
-            onClick={() => {
-              Navigate("/app");
-            }}
-          >
-            Login
-          </Button>
+          <Button type="primary">Login</Button>
         </div>
       </form>
     </main>

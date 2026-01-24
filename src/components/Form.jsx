@@ -1,5 +1,3 @@
-// "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=0&longitude=0"
-
 import { useEffect, useState } from "react";
 
 import styles from "./Form.module.css";
@@ -34,20 +32,26 @@ function Form() {
   const BASE_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
   const [emoji, setEmoji] = useState("");
   const [error, setError] = useState("");
+
   useEffect(() => {
     async function getCity() {
       try {
         setIsLoadingGeoCoding(true);
+        setError(""); // Clear previous errors
         const res = await fetch(
           `${BASE_URL}?latitude=${urlLat}&longitude=${urlLng}`,
         );
         const data = await res.json();
-        if (!data.countryName && !data.city)
-          return setError("This is not a city");
-        else {
+        if (!data.countryName || !data.city) {
+          setError("This is not a city");
+          setCityName("");
+          setCountry("");
+          setEmoji("");
+        } else {
           setCityName(data.city || data.locality || "");
           setCountry(data.countryName || "");
           setEmoji(convertToEmoji(data.countryCode || ""));
+          setError(""); // Clear error if data is valid
         }
       } catch (err) {
         setError("Failed to fetch city data");
@@ -58,33 +62,33 @@ function Form() {
     getCity();
   }, [urlLat, urlLng]);
 
+  const handleAddCity = () => {
+    const newCity = {
+      cityName,
+      country,
+      emoji,
+      date,
+      notes,
+      position: {
+        lat: parseFloat(urlLat),
+        lng: parseFloat(urlLng),
+      },
+      id: cityName.toLowerCase().replaceAll(" ", "-"),
+    };
+    addCity(newCity);
+    navigate("/app");
+  };
+
   return (
     <>
-      {isLoadingGeoCoding ? (
-        <Spinner />
-      ) : error ? (
-        <>
-          <Message message={error} />
-        </>
+      {isLoadingGeoCoding && <Spinner />}
+      {error ? (
+        <Message message={error} />
       ) : (
         <form
           className={`${styles.form} ${isLoadingGeoCoding ? styles.loading : ""}`}
           onSubmit={(e) => {
             e.preventDefault();
-            const newCity = {
-              cityName,
-              country,
-              emoji,
-              date,
-              notes,
-              position: {
-                lat: parseFloat(urlLat),
-                lng: parseFloat(urlLng),
-              },
-              id: cityName.toLowerCase().replaceAll(" ", "-"),
-            };
-            addCity(newCity);
-            navigate("/app");
           }}
         >
           <div className={styles.row}>
@@ -96,17 +100,10 @@ function Form() {
               onChange={(e) => setCityName(e.target.value)}
               value={cityName}
             />
-
-            {/* <span className={styles.flag}>{emoji}</span> */}
           </div>
 
           <div className={styles.row}>
             <label htmlFor="date">When did you go to {cityName}?</label>
-            {/* <input
-              id="date"
-              onChange={(e) => setDate(e.target.value)}
-              value={date}
-            /> */}
             <DatePicker
               id="date"
               selected={date}
@@ -124,12 +121,7 @@ function Form() {
           </div>
 
           <div className={styles.buttons}>
-            <Button
-              type="primary"
-              onClick={() => {
-                navigate("/app/cities");
-              }}
-            >
+            <Button type="primary" onClick={handleAddCity}>
               Add
             </Button>
             <ButtonBack />

@@ -37,54 +37,6 @@
       "id": "98444443197"
     },
     {
-      "id": "oliveira-do-hospital",
-      "cityName": "Oliveira do Hospital",
-      "country": "Portugal",
-      "emoji": "🇵🇹",
-      "date": "2026-01-23T21:35:30.607Z",
-      "notes": "",
-      "position": {
-        "lat": 40.32808532759491,
-        "lng": -7.960147341755846
-      }
-    },
-    {
-      "id": "coimbra",
-      "cityName": "Coimbra",
-      "country": "Portugal",
-      "emoji": "🇵🇹",
-      "date": "2026-01-23T21:37:35.152Z",
-      "notes": "",
-      "position": {
-        "lat": 40.27773694556674,
-        "lng": -8.377860076371567
-      }
-    },
-    {
-      "id": "chamusca",
-      "cityName": "Chamusca",
-      "country": "Portugal",
-      "emoji": "🇵🇹",
-      "date": "2026-01-23T21:38:08.867Z",
-      "notes": "",
-      "position": {
-        "lat": 39.29748257686208,
-        "lng": -8.509371287399755
-      }
-    },
-    {
-      "id": "covilha",
-      "cityName": "Covilha",
-      "country": "Portugal",
-      "emoji": "🇵🇹",
-      "date": "2026-03-05T21:55:17.000Z",
-      "notes": "",
-      "position": {
-        "lat": 40.19389625777849,
-        "lng": -7.6764669508878445
-      }
-    },
-    {
       "id": "alexandria",
       "cityName": "Alexandria",
       "country": "Egypt",
@@ -106,6 +58,42 @@
       "position": {
         "lat": 29.960964354701808,
         "lng": 32.509870637463834
+      }
+    },
+    {
+      "id": "chingueṭṭi",
+      "cityName": "Chingueṭṭi",
+      "country": "Mauritania",
+      "emoji": "🇲🇷",
+      "date": "2026-01-24T14:09:31.718Z",
+      "notes": "it was amazing yaaaay",
+      "position": {
+        "lat": 20.504386653109115,
+        "lng": -12.304687500000002
+      }
+    },
+    {
+      "id": "vila-verde",
+      "cityName": "Vila Verde",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2026-01-24T14:13:25.896Z",
+      "notes": "",
+      "position": {
+        "lat": 41.62527294529438,
+        "lng": -8.437500000000002
+      }
+    },
+    {
+      "id": "coimbra",
+      "cityName": "Coimbra",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2026-01-24T14:15:22.953Z",
+      "notes": "",
+      "position": {
+        "lat": 40.29872283222544,
+        "lng": -8.415527343750002
       }
     }
   ]
